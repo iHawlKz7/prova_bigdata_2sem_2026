@@ -5,6 +5,9 @@ __pycache__/
 venv/
 .venv/
 *.egg-info/
+*.pyc
+aws-lab/data/
+
 
 # Spark
 derby.log
