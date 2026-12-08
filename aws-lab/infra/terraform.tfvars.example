@@ -1,0 +1,3 @@
+# copie para terraform.tfvars (ignorado pelo git) e preencha
+lab_role_arn = "arn:aws:iam::<CONTA>:role/LabRole"
+bucket_name  = "mercadofacil-<RA>-<sufixo-unico>"
