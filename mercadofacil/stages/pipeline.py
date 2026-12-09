@@ -5,7 +5,7 @@ import shutil
 import tempfile
 
 from mercadofacil.common import read_csv, write_json
-from mercadofacil.stages import dw, ml, nlp, nosql, rdd, sql, stream
+from mercadofacil.stages import dw, ml, nlp, nosql, rdd, sql, stream, viz, wordcount
 
 
 def run(input_path, output_path):
@@ -14,11 +14,13 @@ def run(input_path, output_path):
     tmp = tempfile.mkdtemp(prefix="pipeline_")
     p = lambda n: os.path.join(tmp, n)  # noqa: E731
     try:
+        wordcount.run(input_path, p("wordcount.csv"))
         stream.run(input_path, p("event_counts.csv"))
         nosql.run(input_path, p("catalog_query.json"))
         rdd.run(input_path, p("revenue_by_user.csv"))
         sql.run(input_path, p("revenue_by_category.csv"))
         dw.run(p("revenue_by_category.csv"), p("top_categories.csv"))
+        viz.run(p("top_categories.csv"), p("dashboard_dataset.csv"))
         ml.run(input_path, p("ml_metrics.json"))
         nlp.run(input_path, p("sentiment.csv"))
 
