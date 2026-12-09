@@ -51,4 +51,17 @@ Fonte do desenho: `scripts/arquitetura.py`. Decisões: (1) camadas raw/silver/go
 | 6 | documentação final e revisão da arquitetura |
 
 ## Revisão ao fim do projeto
-<PREENCHER: o que mudou em relação ao desenho acima e por quê (ex.: bucket via CLI por causa da SCP; funil adicionado à gold).>
+
+Durante o desenvolvimento, a validação do projeto foi adaptada para o ambiente local devido a problemas de acesso às credenciais do AWS Learner Lab.
+
+A infraestrutura e o processamento ETL foram implementados, porém a execução em nuvem não pôde ser realizada.
+
+Como alternativa, foram realizados testes locais utilizando Docker e PySpark, incluindo:
+
+- Geração de 5 milhões de eventos com a seed 42.
+- Validação da camada Silver na amostra e nos dados em escala, sem registros rejeitados.
+- Levantamento das métricas de volume, velocidade e veracidade.
+- Cálculos teóricos de armazenamento e replicação no HDFS.
+- Geração de gráficos e análise dos resultados da amostra.
+
+A principal adaptação foi no ambiente de execução e validação. A infraestrutura prevista para a AWS permanece implementada, mas seu funcionamento em nuvem, desempenho e custos reais não foram aferidos.
